@@ -13,3 +13,7 @@ glow-preview live_preview_in_a_tmux_pane_rerenders_on_save
 # project-detect looks once, from the directory Vim started in: after :cd into
 # a project it's still not detected, so <leader>rp has no scope
 fzf-utils-cd-into-project grep_code_after_cd_into_the_project
+
+# review-marks: <leader>cm has no visual-mode mapping yet
+review-marks add_on_a_selection_goes_above_it
+review-marks add_on_a_selection_cancelled_adds_nothing

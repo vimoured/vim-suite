@@ -138,6 +138,26 @@ function! s:suite.add_cancelled_adds_nothing() abort
   call assert_false(&modified)
 endfunction
 
+" From visual mode, the mark goes above the selection's first line, however
+" it was selected
+function! s:suite.add_on_a_selection_goes_above_it() abort
+  for l:select in ['3GVjj', '5GVkk', '4Gvk', "3G\<C-V>jj"]
+    call s:python()
+    call s:type(l:select . " cm\<C-U>" . s:marker('sel') . ": these\<CR>")
+    call assert_equal(['    # ' . s:marker('sel') . ': these', '    # TODO(reviewer): not a mark'],
+          \ getline(3, 4), l:select)
+    call assert_equal([3, 'n'], [line('.'), mode()], l:select)
+    silent! bwipeout!
+  endfor
+endfunction
+
+function! s:suite.add_on_a_selection_cancelled_adds_nothing() abort
+  call s:python()
+  call s:type("3GVj cmabc\<Esc>")
+  call assert_equal(6, line('$'))
+  call assert_false(&modified)
+endfunction
+
 """ :ReviewMarks
 
 " Committed or not, from anywhere in the repository; not the ignored files
