@@ -13,17 +13,3 @@ glow-preview live_preview_in_a_tmux_pane_rerenders_on_save
 # project-detect looks once, from the directory Vim started in: after :cd into
 # a project it's still not detected, so <leader>rp has no scope
 fzf-utils-cd-into-project grep_code_after_cd_into_the_project
-
-# review-marks: the plugin and its keys in the dotfiles are not written yet
-review-marks next_and_previous_go_to_the_marks_in_the_buffer
-review-marks a_count_moves_that_many_marks
-review-marks past_the_last_mark_it_says_so
-review-marks add_puts_a_mark_above_the_line_as_a_comment
-review-marks add_keeps_the_topic_typed
-review-marks add_without_the_marker_adds_it
-review-marks add_cancelled_adds_nothing
-review-marks list_puts_every_mark_in_the_quickfix_list
-review-marks list_of_a_topic
-review-marks list_completes_the_topics
-review-marks list_with_none_says_so
-review-marks list_outside_a_repository
