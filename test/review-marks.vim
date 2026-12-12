@@ -124,6 +124,14 @@ function! s:suite.add_keeps_the_topic_typed() abort
         \ '/* ' . s:marker('retry') . ': two */', 'c'], getline(1, '$'))
 endfunction
 
+function! s:suite.add_completes_the_marker_of_a_topic() abort
+  call writefile(['# ' . s:marker('rename') . ': x', '# ' . s:marker('retry') . ': y'], s:repo . '/c.py')
+  call s:python()
+  call cursor(1, 1)
+  call s:type(" cm\<C-U>TODO(" . "review:ren\<Tab>look here\<CR>")
+  call assert_equal('# ' . s:marker('rename') . ': look here', getline(1))
+endfunction
+
 function! s:suite.add_without_the_marker_adds_it() abort
   call s:python()
   call cursor(1, 1)
