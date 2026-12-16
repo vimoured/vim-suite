@@ -168,9 +168,9 @@ endfunction
 function! s:suite.close_with_only_a_terminal_left() abort
   terminal ++curwin sleep 60
   let l:term = bufnr('%')
-  " Keys typed in a terminal go to its job: first Terminal-Normal mode, by the
-  " dotfiles' <C-w>n
-  call assert_equal('', s:type("\<C-w>n" . s:close), 'no error')
+  " Keys typed in a terminal go to its job: first Terminal-Normal mode, by
+  " Vim's own <C-w>N
+  call assert_equal('', s:type("\<C-w>N" . s:close), 'no error')
   call assert_equal(1, winnr('$'), 'the window stays')
   call assert_equal(['', ''], [bufname('%'), &buftype], 'an empty buffer')
   call assert_false(buflisted(l:term), 'the terminal is deleted')
@@ -191,7 +191,7 @@ function! s:suite.close_a_running_terminal_with_another_buffer_left() abort
   sleep 1100m
   terminal ++curwin sleep 60
   let l:term = bufnr('%')
-  call assert_equal('', s:type("\<C-w>n" . s:close), 'no error')
+  call assert_equal('', s:type("\<C-w>N" . s:close), 'no error')
   call assert_equal('a.txt', bufname('%'))
   call assert_false(buflisted(l:term), 'the terminal is deleted')
 endfunction
